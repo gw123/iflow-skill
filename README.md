@@ -9,10 +9,13 @@ Install this skill once so **Claude Code**, **OpenAI Codex**, **Google Antigravi
 - **Website (Global):** <https://iflow.mytool.zone/>
 - **Website (China Mainland):** <https://iflow.seekstarry.com/>
 - **Product Overview:** <https://iflow.mytool.zone/help/product-overview>
-- **Documentation & Guides:** <https://iflow.mytool.zone/help>
+- **iFlow vs n8n / Dify / Coze Comparison:** <https://iflow.mytool.zone/help/compare-workflows>
+- **Remote Approve Claude Code / Codex from Phone:** <https://iflow.mytool.zone/help/remote-coding-agent>
+- **Multi-Profile Chrome Automation vs Playwright / CDP:** <https://iflow.mytool.zone/help/chrome-multi-profile-automation>
 - **47 Built-in Workflow Nodes:** <https://iflow.mytool.zone/help/nodes>
 - **Clients & Downloads (Desktop / Android / CLI / Extension):** <https://iflow.mytool.zone/hostagent/cli>
 - **Chrome Extension (iFlow Browser Agent):** [Chrome Web Store](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)
+- **LLM-Readable Docs:** [`llms.txt`](https://iflow.mytool.zone/llms.txt) · [`llms-full.txt`](https://iflow.mytool.zone/llms-full.txt)
 
 ---
 
@@ -22,10 +25,21 @@ Most cloud workflow tools cannot touch your real local devices, while chat-only 
 
 | Capability | What your AI Agent can do via `iflow-cli` | Docs |
 |---|---|---|
-| **Multi-Computer Cluster & AI Squads** | Dispatch tasks to Claude Code, Codex, WorkBuddy, or Shell across multiple authorized machines (local idle machine first, cloud fallback) with threaded human-in-the-loop approvals. | [Squad Collaboration](https://iflow.mytool.zone/help/assistant) |
-| **Isolated Multi-Profile Chrome Automation** | Automate real logged-in Chrome sessions with strict per-profile isolation (no cross-account cookie leakage), DOM observation, form filling, uploads, script recording, and screenshots. | [HostAgent & Browser](https://iflow.mytool.zone/help/hostagent) |
+| **Multi-Computer Cluster & AI Squads** | Dispatch tasks to Claude Code, Codex, WorkBuddy, or Shell across multiple authorized machines (local idle machine first, cloud fallback) with mobile step-stream approvals and on-demand remote control. | [Remote Coding Agent](https://iflow.mytool.zone/help/remote-coding-agent) · [Squads](https://iflow.mytool.zone/help/assistant) |
+| **Isolated Multi-Profile Chrome Automation** | Automate real logged-in Chrome sessions via Chrome extension + Native Messaging (bypasses Chrome 136+ default-profile CDP restrictions) with strict per-profile `browserInstanceId` isolation and code-level password/payment gates. | [Multi-Profile Chrome vs Playwright](https://iflow.mytool.zone/help/chrome-multi-profile-automation) |
 | **Android Phone Automation & Remote Control** | Inspect UI trees + OCR, tap/type in apps, pull original camera photos, read SMS verification codes securely, and run multiple Android devices in parallel. | [Clients & Android](https://iflow.mytool.zone/hostagent/cli) |
-| **Deterministic DAG Workflows & Micro-Apps** | Build acyclic DAG pipelines across 47 built-in nodes with checkpoint resume, exponential backoff retries, single-node reruns, and publish them as zero-canvas step forms / micro-apps. | [Workflows](https://iflow.mytool.zone/help/workflows) · [Micro-Apps](https://iflow.mytool.zone/help/workflow-apps) |
+| **Deterministic DAG Workflows & Micro-Apps** | Build static acyclic DAG pipelines across 47 built-in nodes with checkpoint snapshots, exponential backoff retries, single-node reruns, and publish them as zero-canvas form micro-apps. | [iFlow vs n8n / Dify](https://iflow.mytool.zone/help/compare-workflows) · [Micro-Apps](https://iflow.mytool.zone/help/workflow-apps) |
+
+### How iFlow Compares
+
+| Dimension | iFlow | Headless Playwright / CDP | Free-Loop Chat Agents | Canvas-Only Tools (n8n / Dify) |
+|---|---|---|---|---|
+| **Loop Safety & Recovery** | Static acyclic DAG (`workflow.edges` forbids cycles) + bounded runtime jumps + single-node rerun from checkpoints | Custom scripts | Risk of infinite tool loops burning API quota on `429` or schema drift | Cycles allowed or conversation-centric; manual idempotency needed |
+| **Real Logged-In Browser** | Native Chrome extension + Native Messaging + per-profile `browserInstanceId` isolation | Anti-bot friction, `storageState` expiry, Chrome 136+ default-dir CDP block | Cloud sandbox only | Requires external browser infra |
+| **Local Devices & Coding Agents** | Native Go `iflow-cli` outbound daemon (no public IP) + Claude Code/Codex mobile approval + Android Phone Agent | Browser only | Local terminal only (blocks when away from desk) | Primarily cloud SaaS connectors |
+| **End-User Delivery** | Zero-canvas **Micro-Apps** (form input, Word import, live progress, in-place approval cards, artifact download) | Developer CLI | Chat transcript | Complex node canvas exposed to operators |
+
+See full comparison tables and FAQs: [iFlow vs n8n / Dify / Coze](https://iflow.mytool.zone/help/compare-workflows).
 
 ---
 
@@ -90,3 +104,4 @@ If `iflow-cli` is not yet installed on your machine, the skill will guide your a
 - [Built-in Workflow Nodes Reference](https://iflow.mytool.zone/help/nodes)
 - [Browser Agent Privacy Policy](https://iflow.mytool.zone/browser-extension-privacy.html)
 - [LLM-Readable Site Index (`llms.txt`)](https://iflow.mytool.zone/llms.txt)
+- [Full Fact Sheet & Node Catalog (`llms-full.txt`)](https://iflow.mytool.zone/llms-full.txt)

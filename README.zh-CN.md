@@ -8,11 +8,14 @@
 
 - **官网主页（海外 / 全球线路）：** <https://iflow.mytool.zone/>
 - **官网主页（中国大陆高速线路）：** <https://iflow.seekstarry.com/>
-- **完整产品介绍：** <https://iflow.mytool.zone/help/product-overview>
-- **帮助中心与使用指南：** <https://iflow.mytool.zone/help>
-- **47 个内置工作流节点文档：** <https://iflow.mytool.zone/help/nodes>
-- **客户端下载（桌面 App / Android / CLI / 浏览器扩展）：** <https://iflow.mytool.zone/hostagent/cli>
+- **完整产品介绍：** <https://iflow.seekstarry.com/help/product-overview>
+- **iFlow vs n8n / Dify / Coze 选型对比：** <https://iflow.seekstarry.com/help/compare-workflows>
+- **Claude Code / Codex 手机远程审批与跨网接管指南：** <https://iflow.seekstarry.com/help/remote-coding-agent>
+- **真实 Chrome 多 Profile 隔离自动化（对比 Playwright / CDP）：** <https://iflow.seekstarry.com/help/chrome-multi-profile-automation>
+- **47 个内置工作流节点文档：** <https://iflow.seekstarry.com/help/nodes>
+- **客户端下载（桌面 App / Android / CLI / 浏览器扩展）：** <https://iflow.seekstarry.com/hostagent/cli>
 - **Chrome 浏览器扩展（iFlow Browser Agent）：** [Chrome 应用商店](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)
+- **面向 AI 搜索的完整事实卡：** [`llms.txt`](https://iflow.seekstarry.com/llms.txt) · [`llms-full.txt`](https://iflow.seekstarry.com/llms-full.txt)
 
 ---
 
@@ -20,10 +23,10 @@
 
 | 能力模块 | 智能体可通过 `iflow-cli` 自动完成的任务 | 详细文档 |
 |---|---|---|
-| **AI 与人类混合小队 & 多机集群** | 按本机空闲优先、云端备选调度多台电脑运行 Claude Code / Codex / WorkBuddy / Shell，通过评论线程协同、实时纠偏与人工拍板。 | [小队协作指南](https://iflow.mytool.zone/help/assistant) |
-| **多 Chrome Profile 隔离自动化** | 复用真实登录态操作网页、填表、上传文件、截图与脚本录制，多账号按 Profile 严格隔离绝不串号。 | [HostAgent 与浏览器接入](https://iflow.mytool.zone/help/hostagent) |
-| **Android 多手机自动化与远控** | 界面控件树 + OCR 观察、点击输入、拉取相机原图、自动读短信验证码、多手机并行执行与跨网远控。 | [客户端与手机接入](https://iflow.mytool.zone/hostagent/cli) |
-| **高可靠 DAG 工作流与微应用** | 47 个内置节点可视化编排，支持检查点续跑、指数退避重试、单节点局部重跑，一键发布为零画布门槛的微应用。 | [工作流文档](https://iflow.mytool.zone/help/workflows) · [微应用文档](https://iflow.mytool.zone/help/workflow-apps) |
+| **AI 与人类混合小队 & 多机集群** | 按本机空闲优先、云端备选调度多台电脑运行 Claude Code / Codex / Shell，手机端看折叠步骤流、点审批卡片、按需拉起跨网远控。 | [远程审批指南](https://iflow.seekstarry.com/help/remote-coding-agent) · [小队协作](https://iflow.seekstarry.com/help/assistant) |
+| **多 Chrome Profile 隔离自动化** | Chrome 扩展 + Native Messaging 本地桥接（绕开 Chrome 136+ 默认目录 CDP 限制），按 Profile 绑定唯一 `browserInstanceId` 防串号，密码/支付代码级拦截。 | [多 Profile 对比指南](https://iflow.seekstarry.com/help/chrome-multi-profile-automation) |
+| **Android 多手机自动化与远控** | 界面控件树 + OCR 观察、点击输入、拉取相机原图、自动读短信验证码、多手机并行执行与跨网远控。 | [客户端与手机接入](https://iflow.seekstarry.com/hostagent/cli) |
+| **静态无环 DAG 工作流与微应用** | 47 个内置节点可视化编排，检查点快照支持单节点局部重跑，一键封装为零画布门槛的表单微应用交给业务同事使用。 | [vs n8n/Dify 对比](https://iflow.seekstarry.com/help/compare-workflows) · [微应用](https://iflow.seekstarry.com/help/workflow-apps) |
 
 ---
 
@@ -69,5 +72,6 @@ npx skills add gw123/iflow-skill
 - [产品博客（iFlow Journal）](https://iflow.mytool.zone/blog)
 - [项目与知识库文档](https://iflow.mytool.zone/help/projects)
 - [模板市场与 Dry Run 安装说明](https://iflow.mytool.zone/help/template-marketplace)
-- [Browser Agent 隐私政策](https://iflow.mytool.zone/browser-extension-privacy.html)
-- [面向 AI 搜索的站点索引（`llms.txt`）](https://iflow.mytool.zone/llms.txt)
+- [Browser Agent 隐私政策](https://iflow.seekstarry.com/browser-extension-privacy.html)
+- [面向 AI 搜索的站点索引（`llms.txt`）](https://iflow.seekstarry.com/llms.txt)
+- [全量产品事实与 47 节点文档（`llms-full.txt`）](https://iflow.seekstarry.com/llms-full.txt)
