@@ -96,6 +96,15 @@ If `iflow-cli` is not yet installed on your machine, the skill will guide your a
 
 ---
 
+## Engineering Deep Dives (iFlow Journal)
+
+- [Why I Keep Building iFlow as Foundation Models Get Stronger](https://iflow.mytool.zone/blog/why-i-keep-building-iflow) — Turning isolated computers, phones, browsers, and coding agents into one resilient device fabric with quota-aware fallback.
+- [Rootless Android Phone Control & 6-Layer Always-Online Keep-Alive](https://iflow.mytool.zone/blog/android-phone-control-and-keep-alive) — How Phone Agent combines Accessibility + OCR + vision, protects against human/AI input collision, and survives Android Doze & OEM background kills.
+- [From Windows & macOS to Raspberry Pi & OpenWrt Routers](https://iflow.mytool.zone/blog/pc-and-edge-host-control) — Static `CGO_ENABLED=0` Go daemon, process-tree cleanup, macOS TCC probe isolation, reference-counted keep-awake, atomic rollback upgrades, and on-demand WebRTC remote intervention.
+- [Multi-Profile Chrome Control via Extension + Native Messaging](https://iflow.mytool.zone/blog/chrome-extension-multi-profile-control) — 6 real logged-in Chrome workflows, zero-port Native Messaging bridge, UUIDv5 per-profile isolation, native AX tree + deterministic script recording, and code-level security guardrails.
+
+---
+
 ## Links & Resources
 
 - [iFlow Homepage](https://iflow.mytool.zone/)

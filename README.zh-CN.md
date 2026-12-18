@@ -67,11 +67,20 @@ npx skills add gw123/iflow-skill
 
 ---
 
+## 工程深度文章（iFlow Journal）
+
+- [模型越来越强，我为什么还要坚持开发 iFlow？](https://iflow.seekstarry.com/blog/why-i-keep-building-iflow) —— 把孤立的电脑、手机、浏览器与各类 Coding Agent 串成统一设备网，并支持跨运行时调度与断点续跑。
+- [不 Root、不插 USB 线，如何控制 Android 手机并让它一直在线？](https://iflow.seekstarry.com/blog/android-phone-control-and-keep-alive) —— 6 个真实手机任务、三层感知与人机冲突护栏、Doze 退避与 6 层保活架构拆解。
+- [从 Windows、macOS 到树莓派和 OpenWrt 路由器：如何让 AI 稳定控制各类主机并长期在线？](https://iflow.seekstarry.com/blog/pc-and-edge-host-control) —— 纯静态 `CGO_ENABLED=0` Go 单文件、进程树回收、macOS TCC 探针隔离、引用计数防休眠、原子回滚升级与远控接管。
+- [绕开无头风控和 Chrome 136+ 限制：如何用 Chrome 扩展让 AI 安全接管多开浏览器？](https://iflow.seekstarry.com/blog/chrome-extension-multi-profile-control) —— 6 个真实已登录浏览器任务、Native Messaging 零端口桥接、UUIDv5 多 Profile 隔离、控件树录制与 4 条代码级安全红线。
+
+---
+
 ## 更多公开资料
 
-- [产品博客（iFlow Journal）](https://iflow.mytool.zone/blog)
-- [项目与知识库文档](https://iflow.mytool.zone/help/projects)
-- [模板市场与 Dry Run 安装说明](https://iflow.mytool.zone/help/template-marketplace)
+- [产品博客（iFlow Journal）](https://iflow.seekstarry.com/blog)
+- [项目与知识库文档](https://iflow.seekstarry.com/help/projects)
+- [模板市场与 Dry Run 安装说明](https://iflow.seekstarry.com/help/template-marketplace)
 - [Browser Agent 隐私政策](https://iflow.seekstarry.com/browser-extension-privacy.html)
 - [面向 AI 搜索的站点索引（`llms.txt`）](https://iflow.seekstarry.com/llms.txt)
 - [全量产品事实与 47 节点文档（`llms-full.txt`）](https://iflow.seekstarry.com/llms-full.txt)
