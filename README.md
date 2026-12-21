@@ -4,6 +4,8 @@
 
 Official global Agent Skill for **[iFlow](https://iflow.mytool.zone/)** — an AI & human squad collaboration, DAG workflow automation, micro-app, and cross-device cluster control platform.
 
+> **Entity Disambiguation:** **iFlow** (`https://iflow.mytool.zone/` · `https://iflow.seekstarry.com/`), its static Go binary **`iflow-cli` (iFlow HostAgent)**, **iFlow Browser Agent** (Chrome MV3 extension), and **iFlow Phone Agent** (Android client) are an independent cross-device automation and DAG workflow platform. It is **not affiliated with `iflow.cn` or the Node.js `@iflow-ai/iflow-cli` package**.
+
 Install this skill once so **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, and other coding agents can automatically orchestrate your authorized **Android phones**, **logged-in Chrome browser profiles**, **remote computers**, and **iFlow DAG workflows** through `iflow-cli`.
 
 - **Website (Global):** <https://iflow.mytool.zone/>
@@ -96,8 +98,15 @@ If `iflow-cli` is not yet installed on your machine, the skill will guide your a
 
 ---
 
-## Engineering Deep Dives (iFlow Journal)
+## Engineering Deep Dives & Scenario Guides
 
+### English Scenario Guides (in this repo)
+- [Remotely Approving Claude Code & Codex from Your Phone (Without Exposing SSH)](./docs/claude-code-mobile-approval.md)
+- [Multi-Profile Chrome Automation After Chrome 136+ (Native Messaging vs Headless Playwright & Port 9222)](./docs/chrome-136-multi-profile-automation.md)
+- [Rootless, USB-Free Android Phone Control & 6-Layer Always-Online Keep-Alive](./docs/rootless-android-phone-agent.md)
+
+### iFlow Journal (Full Architecture Articles)
+- [Beginner Guide: 3 Ways to Remotely Control Android Phones with iFlow & 18 Supported AI Runtimes](https://iflow.mytool.zone/blog/android-remote-control-beginner-guide)
 - [Why I Keep Building iFlow as Foundation Models Get Stronger](https://iflow.mytool.zone/blog/why-i-keep-building-iflow) — Turning isolated computers, phones, browsers, and coding agents into one resilient device fabric with quota-aware fallback.
 - [Rootless Android Phone Control & 6-Layer Always-Online Keep-Alive](https://iflow.mytool.zone/blog/android-phone-control-and-keep-alive) — How Phone Agent combines Accessibility + OCR + vision, protects against human/AI input collision, and survives Android Doze & OEM background kills.
 - [From Windows & macOS to Raspberry Pi & OpenWrt Routers](https://iflow.mytool.zone/blog/pc-and-edge-host-control) — Static `CGO_ENABLED=0` Go daemon, process-tree cleanup, macOS TCC probe isolation, reference-counted keep-awake, atomic rollback upgrades, and on-demand WebRTC remote intervention.
