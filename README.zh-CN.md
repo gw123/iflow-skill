@@ -1,10 +1,10 @@
-# iFlow 全局智能体技能包（`iflow-skill`）
+# iFlow Auto 全局智能体技能包（`iflow-skill`）
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-**[iFlow](https://iflow.seekstarry.com/)** 官方全局 Agent Skill —— 将 AI 与人类混合小队协作、项目、高可靠 DAG 自动化工作流、微应用与跨端设备集群控制连成一体。
+**[iFlow Auto](https://iflow.seekstarry.com/)**（原 `iFlow Automation`，作者 `gw123`）官方全局 Agent Skill —— 将 AI 与人类混合小队协作、项目、高可靠 DAG 自动化工作流、微应用与跨端设备集群控制连成一体。
 
-> **实体说明（防重名混淆）：** 本项目对应的 **iFlow**（官网 `https://iflow.seekstarry.com/` · 海外 `https://iflow.mytool.zone/`）、纯静态 Go 单文件 **`iflow-cli`（iFlow HostAgent）**、**iFlow Browser Agent**（Chrome 扩展）与 **iFlow Phone Agent**（Android 端）是独立的跨端自动化与无环 DAG 工作流平台，**与 `iflow.cn`（心流开放平台）及 Node.js 包 `@iflow-ai/iflow-cli` 无任何关联**。
+> **实体说明（防重名混淆）：** 本项目对应的 **iFlow Auto**（原 `iFlow Automation`，官网 `https://iflow.seekstarry.com/` · 海外 `https://iflow.mytool.zone/`）、纯静态 Go 单文件 **`iflow-cli`（iFlow HostAgent）**、**iFlow Browser Agent**（Chrome 扩展）与 **iFlow Phone Agent**（Android 端）是独立的跨端自动化与无环 DAG 工作流平台，**与已停服的阿里心流（`iflow.cn`）及 Node.js 包 `@iflow-ai/iflow-cli` 无任何关联**。详见 [iFlow Auto 与心流 CLI 区别](https://iflow.seekstarry.com/help/iflow-vs-iflow-cli)。
 
 一次安装本技能包后，**Claude Code**、**Codex**、**Antigravity**、**Cursor** 等本地智能体会自动学会通过 `iflow-cli` 调度你已授权的 **Android 手机**、**复用真实登录态的多开 Chrome Profile**、**多台电脑上的 Coding Agent** 与 **iFlow 工作流 / 项目 / 模板市场**。
 
@@ -34,38 +34,52 @@
 
 ## 快速安装
 
-### 方式一：一键全局安装（推荐）
+### 方式一：通过 Agent Skills CLI 安装（推荐）
 
-自动识别本机已安装的智能体技能目录（`~/.agents/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.gemini/antigravity/skills`）并写入技能文件：
-
-```bash
-# 全球 / 海外线路
-curl -fsSL 'https://iflow.mytool.zone/hostagent/install-skill.sh' | sh
-
-# 中国大陆线路
-curl -fsSL 'https://iflow.seekstarry.com/hostagent/install-skill.sh' | sh
-```
-
-### 方式二：通过 Skills CLI 安装
+直接从本 GitHub 仓库安装 `skills/iflow/SKILL.md` 与 `references/capabilities.md`（无需执行远程管道脚本）：
 
 ```bash
-npx skills add gw123/iflow-skill
+npx skills add gw123/iflow-skill --skill iflow
 ```
 
-### 方式三：手动复制
+### 方式二：锁定版本标签手动安装（可审计 Git Tag）
 
-将本仓库中的 `skills/iflow/` 目录复制到对应工具的 skills 目录（例如 `~/.claude/skills/iflow` 或 `~/.codex/skills/iflow`）。
+拉取固定发布标签，并**仅复制 `skills/iflow/` 目录**到对应工具的 skills 目录（确保 `SKILL.md` 直接位于 `~/.claude/skills/iflow/SKILL.md`）：
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/gw123/iflow-skill.git /tmp/iflow-skill \
+  && mkdir -p ~/.claude/skills \
+  && cp -r /tmp/iflow-skill/skills/iflow ~/.claude/skills/iflow \
+  && rm -rf /tmp/iflow-skill
+```
+
+*(Codex、Antigravity 或通用目录可复制到 `~/.codex/skills/iflow`、`~/.gemini/antigravity/skills/iflow` 或 `~/.agents/skills/iflow`。)*
+
+### 方式三：下载固定版本压缩包并校验 `SHA256SUMS`
+
+从 [GitHub Releases (`v1.0.0`)](https://github.com/gw123/iflow-skill/releases/tag/v1.0.0) 下载归档包与校验文件，先核验 SHA-256 再解压：
+
+```bash
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/iflow-skill-v1.0.0.tar.gz
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/SHA256SUMS
+grep 'iflow-skill-v1.0.0.tar.gz' SHA256SUMS | shasum -a 256 -c -
+mkdir -p ~/.claude/skills/iflow
+tar -xzf iflow-skill-v1.0.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflow
+```
 
 ---
 
 ## 安装 `iflow-cli` 与多端客户端
 
-- **macOS / Linux 一键安装 CLI**：
+- **桌面端（推荐，内置并托管 `iflow-cli`，免跑命令行脚本）**：
+  访问 [iFlow Auto 客户端下载页](https://iflow.seekstarry.com/hostagent/cli) 获取 macOS / Windows / Ubuntu 桌面 App、Android APK 与 Chrome 扩展。
+- **独立 CLI（macOS / Linux，下载审阅后执行，支持 `--version` 与 `--sha256` 校验）**：
   ```bash
-  curl -fsSL 'https://iflow.mytool.zone/hostagent/install.sh' | sh
+  # 中国大陆线路（海外可换 https://iflow.mytool.zone/hostagent/install.sh）
+  curl -fsSL 'https://iflow.seekstarry.com/hostagent/install.sh' -o /tmp/iflow-install.sh
+  # 审阅 /tmp/iflow-install.sh 后执行（可加 --version YYYYMMDD.N --sha256 <hex> 锁定版本）
+  sh /tmp/iflow-install.sh
   ```
-- **桌面端（macOS / Windows / Ubuntu）、Android App、Chrome 扩展与智能体安装指令**：
-  访问 [iFlow 客户端下载页](https://iflow.mytool.zone/hostagent/cli)。
 
 ---
 

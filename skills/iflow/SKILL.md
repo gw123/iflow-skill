@@ -30,15 +30,16 @@ fi
 
 ### 1. 若未安装 `iflow-cli`（一次安装，后续长期复用）
 
-- **macOS / Linux（amd64 / arm64）**：运行官方一键安装脚本（会自动检测系统架构、安装到用户 PATH 并在首次安装时拉起浏览器授权）：
+- **macOS / Linux（amd64 / arm64）**：下载官方安装脚本审阅后执行（自动检测架构、校验 `SHA256SUMS` 并支持 `--version YYYYMMDD.N` / `--sha256 <hex>` 锁定版本，首次安装时拉起浏览器授权）：
   ```sh
-  curl -fsSL 'https://iflow.seekstarry.com/hostagent/install.sh' | sh
+  curl -fsSL 'https://iflow.seekstarry.com/hostagent/install.sh' -o /tmp/iflow-install.sh
+  sh /tmp/iflow-install.sh
   ```
-- **Windows x64（PowerShell）**：下载 `https://iflow.seekstarry.com/download/iflow-cli/iflow-cli-windows-amd64.exe`，重命名为 `iflow-cli.exe` 放入用户 PATH 目录，然后执行：
+- **Windows x64（PowerShell）**：下载 `https://iflow.seekstarry.com/download/iflow-cli/iflow-cli-windows-amd64.exe`（可对照 `/download/iflow-cli/SHA256SUMS` 核验摘要），重命名为 `iflow-cli.exe` 放入用户 PATH 目录，然后执行：
   ```powershell
   .\iflow-cli.exe setup --hub-url 'https://iflow.seekstarry.com'
   ```
-  > Windows 不要运行 `curl ... | sh`。如果本机已安装 iFlow 桌面 App，桌面端已内置并托管 `iflow-cli`，优先复用现有安装，不要启动第二个 daemon。
+  > Windows 不要运行 shell 安装脚本。如果本机已安装 iFlow 桌面 App，桌面端已内置并托管 `iflow-cli`，优先复用现有安装，不要启动第二个 daemon。
 
 ### 2. 若已安装但未登录/未授权（退出码 `3`）
 

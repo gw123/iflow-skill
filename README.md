@@ -1,10 +1,10 @@
-# iFlow Agent Skill (`iflow-skill`)
+# iFlow Auto Agent Skill (`iflow-skill`)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-Official global Agent Skill for **[iFlow](https://iflow.mytool.zone/)** — an AI & human squad collaboration, DAG workflow automation, micro-app, and cross-device cluster control platform.
+Official global Agent Skill for **[iFlow Auto](https://iflow.mytool.zone/)** *(formerly iFlow Automation)* — an AI & human squad collaboration, DAG workflow automation, micro-app, and cross-device cluster control platform by `gw123`.
 
-> **Entity Disambiguation:** **iFlow** (`https://iflow.mytool.zone/` · `https://iflow.seekstarry.com/`), its static Go binary **`iflow-cli` (iFlow HostAgent)**, **iFlow Browser Agent** (Chrome MV3 extension), and **iFlow Phone Agent** (Android client) are an independent cross-device automation and DAG workflow platform. It is **not affiliated with `iflow.cn` or the Node.js `@iflow-ai/iflow-cli` package**.
+> **Entity Disambiguation:** **iFlow Auto** *(formerly iFlow Automation)* (`https://iflow.mytool.zone/` · `https://iflow.seekstarry.com/`), its static Go binary **`iflow-cli` (iFlow HostAgent)**, **iFlow Browser Agent** (Chrome MV3 extension), and **iFlow Phone Agent** (Android client) are an independent cross-device automation and DAG workflow platform. It is **not affiliated with Alibaba Xinliu (`iflow.cn`) or the Node.js `@iflow-ai/iflow-cli` package**. See [iFlow Auto vs iflow.cn](https://iflow.mytool.zone/help/iflow-vs-iflow-cli).
 
 Install this skill once so **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, and other coding agents can automatically orchestrate your authorized **Android phones**, **logged-in Chrome browser profiles**, **remote computers**, and **iFlow DAG workflows** through `iflow-cli`.
 
@@ -47,38 +47,53 @@ See full comparison tables and FAQs: [iFlow vs n8n / Dify / Coze](https://iflow.
 
 ## Quick Install
 
-### Option 1: One-Line Global Skill Installer (Recommended)
+### Option 1: Install via Agent Skills CLI (Recommended)
 
-Detects installed agent directories (`~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/antigravity/skills`) and installs `skills/iflow/SKILL.md` + `references/capabilities.md`:
-
-```bash
-curl -fsSL 'https://iflow.mytool.zone/hostagent/install-skill.sh' | sh
-```
-
-*(China mainland users can use `https://iflow.seekstarry.com/hostagent/install-skill.sh`.)*
-
-### Option 2: Install via Agent Skills CLI
+Installs `skills/iflow/SKILL.md` and `skills/iflow/references/capabilities.md` directly from this GitHub repository (no remote shell pipe):
 
 ```bash
-npx skills add gw123/iflow-skill
+npx skills add gw123/iflow-skill --skill iflow
 ```
 
-### Option 3: Manual Clone
+### Option 2: Version-Pinned Manual Install (Auditable Git Tag)
 
-Copy `skills/iflow/` from this repository into your agent's skills directory (for example `~/.claude/skills/iflow` or `~/.codex/skills/iflow`).
+Clone a pinned release tag and copy **only** `skills/iflow/` into your agent's skills directory (so `SKILL.md` sits directly at `~/.claude/skills/iflow/SKILL.md`):
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/gw123/iflow-skill.git /tmp/iflow-skill \
+  && mkdir -p ~/.claude/skills \
+  && cp -r /tmp/iflow-skill/skills/iflow ~/.claude/skills/iflow \
+  && rm -rf /tmp/iflow-skill
+```
+
+*(For Codex, Antigravity, or cross-agent setups, copy `skills/iflow` to `~/.codex/skills/iflow`, `~/.gemini/antigravity/skills/iflow`, or `~/.agents/skills/iflow`.)*
+
+### Option 3: Checksum-Verified Release Archive (`SHA256SUMS`)
+
+Download the pinned release archive and `SHA256SUMS` from [GitHub Releases (`v1.0.0`)](https://github.com/gw123/iflow-skill/releases/tag/v1.0.0) and verify before extracting:
+
+```bash
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/iflow-skill-v1.0.0.tar.gz
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/SHA256SUMS
+grep 'iflow-skill-v1.0.0.tar.gz' SHA256SUMS | shasum -a 256 -c -
+mkdir -p ~/.claude/skills/iflow
+tar -xzf iflow-skill-v1.0.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflow
+```
 
 ---
 
 ## Install `iflow-cli` or Desktop / Android Clients
 
-If `iflow-cli` is not yet installed on your machine, the skill will guide your agent to install it automatically, or you can install directly:
-
-- **macOS / Linux:**
+- **Desktop App (Recommended — bundles and manages `iflow-cli` with no shell installer):**
+  Download installers for macOS (Apple Silicon / Intel), Windows x64, Ubuntu, Android APK, and the Chrome Extension from the [iFlow Auto Download Center](https://iflow.mytool.zone/hostagent/cli).
+- **CLI Binary (macOS / Linux — reviewable installer with optional pinned `--version` and `--sha256`):**
+  Download and inspect the installer before running, or verify the binary directly against `/download/iflow-cli/SHA256SUMS`:
   ```bash
-  curl -fsSL 'https://iflow.mytool.zone/hostagent/install.sh' | sh
+  curl -fsSL 'https://iflow.mytool.zone/hostagent/install.sh' -o /tmp/iflow-install.sh
+  # Review /tmp/iflow-install.sh, then run (add --version YYYYMMDD.N --sha256 <hex> to pin):
+  sh /tmp/iflow-install.sh
   ```
-- **Desktop App (macOS Apple Silicon / Intel, Windows x64, Ubuntu), Android APK & Chrome Extension:**
-  Visit the [iFlow Download Center](https://iflow.mytool.zone/hostagent/cli).
+  *(China mainland mirror: `https://iflow.seekstarry.com/hostagent/install.sh`.)*
 
 ---
 
