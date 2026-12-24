@@ -1,12 +1,22 @@
 # Rootless, USB-Free Android Phone Control & Always-Online Keep-Alive for AI Agents
 
-> **Entity note:** **iFlow Phone Agent** (`com.iflow.phoneagent`) is the Android execution client of **iFlow** ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)) — an independent cross-device automation and AI squad platform, unrelated to `iflow.cn` or `@iflow-ai/iflow-cli`.
+> **Entity note:** **iFlow Phone Agent** (`com.iflow.phoneagent`) is the Android execution client of **iFlow Auto** *(formerly iFlow Automation)* ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)) — an independent cross-device automation and AI squad platform by `gw123`, unrelated to `iflow.cn`, `@iflow-ai/iflow-cli`, `@iflow-mcp/auto-mobile`, or `iflow-cli-sdk-android`.
 
 ## Why Standard ADB / Root Breaks in Daily Remote Use
 
 - **Wireless ADB breaks across networks**: Switching from office Wi-Fi to 5G or restarting a router drops the LAN port immediately.
 - **Root triggers app bans**: Daily banking, e-commerce, and mini-program apps detect Root and refuse to run.
 - **Naive WebSocket apps die under Android Doze**: Locking the screen freezes `Handler.postDelayed` timers, letting server leases or NAT mappings silently expire within minutes.
+
+## How Rootless Android Automation Approaches Compare
+
+| Approach / Tool | Zero Root & Zero ADB After Pairing | Cross-Network (Wi-Fi ↔ 5G) & Doze Survival | Perception & Token Cost | Best Fit |
+|---|---|---|---|---|
+| **Shizuku + Wireless Debugging** | Needs Wireless ADB pairing (resets on reboot) | Requires custom watchdog & LAN/VPN | Depends on caller | Android 11+ devices on stable Wi-Fi needing elevated ADB-like APIs |
+| **AutoGLM / On-Device Visual Agents** | Yes (Accessibility) | App-dependent | Frequent screenshot vision calls | Standalone phone-only exploration without external workflows |
+| **PhoneUse / `android-claude-agent`** | Typically ADB or Termux daemon | Network/daemon dependent | Screenshot / UI tree via MCP | Direct single-phone coding-agent experiments |
+| **Auto.js / AutoX.js** | Yes (Accessibility) | Script-managed | Local JS rules | Hand-coded single-device scripts without multi-host AI orchestration |
+| **iFlow Phone Agent (`com.iflow.phoneagent`)** | **Yes (Accessibility + ML Kit OCR + outbound WSS)** | **6-layer keep-alive (`22s` Doze alarm + `5s` `NetworkCallback` probe)** | **Bounded AX tree + on-device OCR + deterministic 0-token rules + WebRTC takeover** | **24/7 spare Android fleets coordinated with Claude Code, Codex, Chrome profiles, and DAG workflows** |
 
 ## How iFlow Phone Agent Works (Zero Root, Zero USB, Zero Public IP)
 
@@ -40,8 +50,8 @@ No hidden background tricks — visible foreground notification, user-controllab
 ## Quick Commands
 
 ```bash
-# Install global skill for Claude Code / Codex / Cursor
-curl -fsSL 'https://iflow.mytool.zone/hostagent/install-skill.sh' | sh
+# Install global skill for Claude Code / Codex / Cursor (auditable, no shell pipe)
+npx skills add gw123/iflow-skill --skill iflow
 
 # Inspect online Android devices and observe screen text (read-only)
 iflow-cli phone list

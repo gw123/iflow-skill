@@ -1,6 +1,6 @@
 # Remotely Approving Claude Code & Codex from Your Phone (Without Exposing SSH)
 
-> **Entity note:** This guide documents **iFlow** ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)) and its static Go binary **`iflow-cli` (HostAgent)** — an independent cross-device automation and AI squad platform, unrelated to `iflow.cn` or the Node.js `@iflow-ai/iflow-cli` package.
+> **Entity note:** This guide documents **iFlow Auto** *(formerly iFlow Automation)* ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)) and its static Go binary **`iflow-cli` (HostAgent)** — an independent cross-device automation and AI squad platform, unrelated to `iflow.cn`, `@iflow-ai/iflow-cli`, or `@iflow-mcp/auto-mobile`.
 
 ## The Problem
 
@@ -8,12 +8,14 @@ When you kick off a multi-file refactor or test suite with **Claude Code** or **
 
 Common workarounds each have clear trade-offs:
 
-| Approach | Works Behind NAT | Safety on Real Repos | Mobile UX | Reuses Local Subscription |
+| Approach | Claude Code + Codex Support | Works Behind NAT | Safety on Real Repos | Mobile UX & Scope |
 |---|---|---|---|---|
-| `--dangerously-skip-permissions` | Local only | Low (unsupervised shell/migrations) | None | Yes |
-| SSH + `tmux` (Termius + Tailscale/frp) | Needs VPN/tunnel | High | Poor on 6" screens; drops on Wi-Fi/5G switch | Yes |
-| Remote Desktop (RustDesk / VNC) | Needs relay/config | High | Pinch-zooming terminal text | Yes |
-| **iFlow HostAgent (`iflow-cli`)** | **Yes (outbound WSS, zero open ports)** | **High (explicit approval cards + process-tree stop)** | **Collapsed step stream + tap-to-approve + on-demand WebRTC** | **Yes (local idle machine first)** |
+| **Claude Code Remote Control** (`claude --remote-control`) | Claude Code only | Yes (outbound TLS) | High | Simplest first-party single-session control |
+| **Happy Coder** | Claude Code + Codex | Yes (E2E relay) | High | Clean open-source mobile terminal & approval client for a single host |
+| **`claude-remote-approver` (Hook + ntfy)** | Claude Code hooks | Yes (push relay) | High | Minimalist Approve/Deny push notifications only |
+| **SSH + `tmux` + Tailscale** | Any CLI | Needs private VPN | High | Raw terminal scrollback on 6" screens |
+| **`--dangerously-skip-permissions`** | Local only | Local only | Low (unsupervised shell/migrations) | None |
+| **iFlow Auto HostAgent (`iflow-cli`)** | **18 runtimes (Claude Code, Codex, Gemini CLI, etc.)** | **Yes (outbound WSS, static Go binary, zero open ports)** | **High (explicit approval cards + process-tree `SIGKILL -pgid` stop)** | **Collapsed step stream + tap-to-approve + multi-PC routing + on-demand WebRTC + browser/phone handoffs** |
 
 ## How iFlow Solves It
 
@@ -28,13 +30,11 @@ Common workarounds each have clear trade-offs:
 ## Quick Setup
 
 ```bash
-# 1. Install the Desktop App (recommended on macOS/Windows/Ubuntu, bundles iflow-cli)
+# 1. Install the Desktop App (recommended on macOS/Windows/Ubuntu, bundles iflow-cli):
 #    Download: https://iflow.mytool.zone/hostagent/cli
-#    Or on headless Linux / Raspberry Pi / OpenWrt:
-curl -fsSL 'https://iflow.mytool.zone/hostagent/install.sh' | sh
-
-# 2. Install the global Agent Skill for Claude Code / Codex / Cursor / Antigravity
-curl -fsSL 'https://iflow.mytool.zone/hostagent/install-skill.sh' | sh
+#
+# 2. Install the global Agent Skill for Claude Code / Codex / Cursor / Antigravity (auditable, no shell pipe):
+npx skills add gw123/iflow-skill --skill iflow
 
 # 3. Verify detected local AI runtimes (18 supported entrypoints)
 iflow-cli agent runtimes

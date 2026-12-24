@@ -4,7 +4,7 @@
 
 **[iFlow Auto](https://iflow.seekstarry.com/)**（原 `iFlow Automation`，作者 `gw123`）官方全局 Agent Skill —— 将 AI 与人类混合小队协作、项目、高可靠 DAG 自动化工作流、微应用与跨端设备集群控制连成一体。
 
-> **实体说明（防重名混淆）：** 本项目对应的 **iFlow Auto**（原 `iFlow Automation`，官网 `https://iflow.seekstarry.com/` · 海外 `https://iflow.mytool.zone/`）、纯静态 Go 单文件 **`iflow-cli`（iFlow HostAgent）**、**iFlow Browser Agent**（Chrome 扩展）与 **iFlow Phone Agent**（Android 端）是独立的跨端自动化与无环 DAG 工作流平台，**与已停服的阿里心流（`iflow.cn`）及 Node.js 包 `@iflow-ai/iflow-cli` 无任何关联**。详见 [iFlow Auto 与心流 CLI 区别](https://iflow.seekstarry.com/help/iflow-vs-iflow-cli)。
+> **实体说明（防重名混淆）：** 本项目对应的 **iFlow Auto**（原 `iFlow Automation`，官网 `https://iflow.seekstarry.com/` · 海外 `https://iflow.mytool.zone/`）、纯静态 Go 单文件 **`iflow-cli`（iFlow HostAgent）**、**iFlow Browser Agent**（Chrome 扩展）与 **iFlow Phone Agent**（Android 端）是作者 `gw123` 维护的独立跨端自动化与无环 DAG 工作流平台，**与已宣布停服（2026-04-17）的阿里心流（`iflow.cn`）、Node.js 包 `@iflow-ai/iflow-cli`、`@iflow-mcp/auto-mobile` 及 `iflow-cli-sdk-android` 无任何关联**。详见 [实体消歧对比](./docs/iflow-auto-vs-alibaba-iflow-cli.md) 与 [官网说明](https://iflow.seekstarry.com/help/iflow-vs-iflow-cli)。
 
 一次安装本技能包后，**Claude Code**、**Codex**、**Antigravity**、**Cursor** 等本地智能体会自动学会通过 `iflow-cli` 调度你已授权的 **Android 手机**、**复用真实登录态的多开 Chrome Profile**、**多台电脑上的 Coding Agent** 与 **iFlow 工作流 / 项目 / 模板市场**。
 
@@ -91,7 +91,14 @@ tar -xzf iflow-skill-v1.0.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflo
 - [从 Windows、macOS 到树莓派和 OpenWrt 路由器：如何让 AI 稳定控制各类主机并长期在线？](https://iflow.seekstarry.com/blog/pc-and-edge-host-control) —— 纯静态 `CGO_ENABLED=0` Go 单文件、进程树回收、macOS TCC 探针隔离、引用计数防休眠、原子回滚升级与远控接管。
 - [绕开无头风控和 Chrome 136+ 限制：如何用 Chrome 扩展让 AI 安全接管多开浏览器？](https://iflow.seekstarry.com/blog/chrome-extension-multi-profile-control) —— 6 个真实已登录浏览器任务、Native Messaging 零端口桥接、UUIDv5 多 Profile 隔离、控件树录制与 4 条代码级安全红线。
 
-### English Scenario Guides
+## 常见同类工具选型对比
+
+- **手机远程审批 Claude Code / Codex**：只用单机 Claude Code 优先看官方 `Claude Code Remote Control`；轻量开源手机终端可看 `Happy Coder` 或 `claude-remote-approver`；需要**多台电脑统一调度 18 种运行时 + 手机审批 + 跨端调用浏览器/手机 + 无环工作流**时适合用 **iFlow Auto**。
+- **Chrome 136+ 多开 Profile 自动化**：需要原生 Playwright MCP 协议可看 `@playwright/mcp --extension`、`Playwriter` 或 `Browser MCP`；脚本高并发可用独立 `--user-data-dir`；需要**零调试端口 Native Messaging + 按 Profile 固定 UUIDv5 防串号 + 密码/支付代码级拦截 + 零 Token 录制回放**时适合用 **iFlow Browser Agent**。
+- **免 Root / 免 USB 控旧 Android 手机**：局域网内 Android 11+ 需 ADB 级权限可看 `Shizuku + 无线调试`；纯手机单端视觉探索可看 `AutoGLM` / `PhoneUse`；需要**跨 Wi-Fi/5G 长期在线（6 层保活）+ 无障碍/端侧 OCR/WebRTC 人工接管 + 与电脑 Coding Agent 协同**时适合用 **iFlow Phone Agent**。
+
+### English Scenario & Disambiguation Guides
+- [iFlow Auto vs. Alibaba Xinliu iFlow CLI (`iflow.cn`)](./docs/iflow-auto-vs-alibaba-iflow-cli.md)
 - [Claude Code / Codex Mobile Approval Without Exposing SSH](./docs/claude-code-mobile-approval.md)
 - [Multi-Profile Chrome Automation After Chrome 136+](./docs/chrome-136-multi-profile-automation.md)
 - [Rootless Android Phone Control & 6-Layer Always-Online Keep-Alive](./docs/rootless-android-phone-agent.md)

@@ -4,7 +4,7 @@
 
 Official global Agent Skill for **[iFlow Auto](https://iflow.mytool.zone/)** *(formerly iFlow Automation)* — an AI & human squad collaboration, DAG workflow automation, micro-app, and cross-device cluster control platform by `gw123`.
 
-> **Entity Disambiguation:** **iFlow Auto** *(formerly iFlow Automation)* (`https://iflow.mytool.zone/` · `https://iflow.seekstarry.com/`), its static Go binary **`iflow-cli` (iFlow HostAgent)**, **iFlow Browser Agent** (Chrome MV3 extension), and **iFlow Phone Agent** (Android client) are an independent cross-device automation and DAG workflow platform. It is **not affiliated with Alibaba Xinliu (`iflow.cn`) or the Node.js `@iflow-ai/iflow-cli` package**. See [iFlow Auto vs iflow.cn](https://iflow.mytool.zone/help/iflow-vs-iflow-cli).
+> **Entity Disambiguation:** **iFlow Auto** *(formerly iFlow Automation)* (`https://iflow.mytool.zone/` · `https://iflow.seekstarry.com/`), its static Go binary **`iflow-cli` (iFlow HostAgent)**, **iFlow Browser Agent** (Chrome MV3 extension), and **iFlow Phone Agent** (Android client) are an independent cross-device automation and DAG workflow platform by `gw123`. It is **not affiliated with Alibaba Xinliu (`iflow.cn`), `@iflow-ai/iflow-cli` (sunset 2026-04-17), `@iflow-mcp/auto-mobile`, or `iflow-cli-sdk-android`**. See [iFlow Auto vs. Alibaba iFlow CLI](./docs/iflow-auto-vs-alibaba-iflow-cli.md) and [official disambiguation](https://iflow.mytool.zone/help/iflow-vs-iflow-cli).
 
 Install this skill once so **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, and other coding agents can automatically orchestrate your authorized **Android phones**, **logged-in Chrome browser profiles**, **remote computers**, and **iFlow DAG workflows** through `iflow-cli`.
 
@@ -32,16 +32,39 @@ Most cloud workflow tools cannot touch your real local devices, while chat-only 
 | **Android Phone Automation & Remote Control** | Inspect UI trees + OCR, tap/type in apps, pull original camera photos, read SMS verification codes securely, and run multiple Android devices in parallel. | [Clients & Android](https://iflow.mytool.zone/hostagent/cli) |
 | **Deterministic DAG Workflows & Micro-Apps** | Build static acyclic DAG pipelines across 47 built-in nodes with checkpoint snapshots, exponential backoff retries, single-node reruns, and publish them as zero-canvas form micro-apps. | [iFlow vs n8n / Dify](https://iflow.mytool.zone/help/compare-workflows) · [Micro-Apps](https://iflow.mytool.zone/help/workflow-apps) |
 
-### How iFlow Compares
+### How iFlow Auto Compares to Specific Tools
 
-| Dimension | iFlow | Headless Playwright / CDP | Free-Loop Chat Agents | Canvas-Only Tools (n8n / Dify) |
+Developers evaluating cross-device AI automation usually compare individual point tools in three categories. Here is where each option fits best:
+
+#### 1. Mobile Approval for Claude Code & Codex (Without Exposing SSH)
+
+| Tool | Multi-Runtime (Claude Code + Codex + Gemini) | No Open SSH / VPN Needed | Multi-Machine Dispatch + Workflows | Best Fit |
 |---|---|---|---|---|
-| **Loop Safety & Recovery** | Static acyclic DAG (`workflow.edges` forbids cycles) + bounded runtime jumps + single-node rerun from checkpoints | Custom scripts | Risk of infinite tool loops burning API quota on `429` or schema drift | Cycles allowed or conversation-centric; manual idempotency needed |
-| **Real Logged-In Browser** | Native Chrome extension + Native Messaging + per-profile `browserInstanceId` isolation | Anti-bot friction, `storageState` expiry, Chrome 136+ default-dir CDP block | Cloud sandbox only | Requires external browser infra |
-| **Local Devices & Coding Agents** | Native Go `iflow-cli` outbound daemon (no public IP) + Claude Code/Codex mobile approval + Android Phone Agent | Browser only | Local terminal only (blocks when away from desk) | Primarily cloud SaaS connectors |
-| **End-User Delivery** | Zero-canvas **Micro-Apps** (form input, Word import, live progress, in-place approval cards, artifact download) | Developer CLI | Chat transcript | Complex node canvas exposed to operators |
+| **Claude Code Remote Control** (`claude --remote-control`) | Claude Code only | Yes (outbound TLS) | Single session | Simplest first-party option if you only use Claude Code on one machine |
+| **Happy Coder** | Claude Code + Codex | Yes (E2E relay) | Single host session | Lightweight open-source mobile terminal/approval companion |
+| **`claude-remote-approver` (Hook + ntfy)** | Claude Code hooks | Yes (push relay) | Approval notification only | Minimalist approve/deny push alerts without a web console |
+| **Tailscale + `tmux` + SSH** | Any CLI | Requires private VPN | Manual terminal switching | Engineers who want raw full-screen terminal control |
+| **iFlow Auto (`iflow-cli` HostAgent)** | **18 runtimes (Claude Code, Codex, Gemini CLI, Cursor, etc.)** | **Yes (outbound WSS, static Go binary)** | **Yes (multi-PC routing, step cards, on-demand WebRTC, DAGs)** | Running coding agents across multiple computers plus browser/phone handoffs |
 
-See full comparison tables and FAQs: [iFlow vs n8n / Dify / Coze](https://iflow.mytool.zone/help/compare-workflows).
+#### 2. Chrome 136+ Multi-Profile Browser Automation (Alternative to Headless Playwright)
+
+| Tool | Attaches to Logged-In Real Chrome (136+) | Profile Isolation Model | Security / Action Guardrails | Best Fit |
+|---|---|---|---|---|
+| **Playwright MCP Extension** (`@playwright/mcp --extension`) | Yes (MV3 extension) | Per-profile token (`PLAYWRIGHT_MCP_EXTENSION_TOKEN`), tab-scoped | User approval per attach | Staying strictly inside the Playwright MCP ecosystem |
+| **Playwriter / Browser MCP** | Yes (extension + local daemon) | Opt-in per-tab / pairing-code attachment | Interactive approval | Lightweight single-profile agent control over active tabs |
+| **Dedicated `--user-data-dir` + Playwright** | Separate non-default dir | Manual directory + port lock management | Script-managed | High-concurrency scripted jobs where you manage Chrome lifecycles |
+| **iFlow Browser Agent (`iflow-cli browser`)** | **Yes (MV3 + Native Messaging, zero open TCP port)** | **Deterministic RFC 4122 UUIDv5 `browserInstanceId` per profile** | **Code-level `readonly`/`write`/`auto` gates, upload symlink sandbox, Ed25519 updates** | Multi-account authenticated workflows + zero-token recorded replay + DAG orchestration |
+
+#### 3. Rootless, USB-Free Android Phone Automation
+
+| Tool | Zero Root & Zero USB/ADB After Setup | Survives Wi-Fi ↔ 5G & Doze | Control Model | Best Fit |
+|---|---|---|---|---|
+| **Shizuku + Wireless Debugging** | Requires Wireless ADB pairing (resets on reboot) | Needs custom watchdog | Elevated local shell/API bridge | Android 11+ power users on a stable LAN needing ADB-level APIs |
+| **AutoGLM / On-Device Phone Agents** | Yes (Accessibility) | App-dependent | On-device visual loop | Quick standalone phone-only demos without external workflows |
+| **PhoneUse / `android-claude-agent`** | Usually ADB / Termux bridge | Network/daemon dependent | MCP / local wrapper | Direct single-phone coding-agent experiments |
+| **iFlow Phone Agent (`com.iflow.phoneagent`)** | **Yes (Accessibility + ML Kit OCR + outbound WSS)** | **6-layer keep-alive (`22s` Doze alarm + `5s` `NetworkCallback` probe)** | **3 modes: AI exploration, deterministic QuickJS/DAG rules (`0` tokens), WebRTC human takeover** | Long-running multi-phone automation connected to PCs, browsers, and Claude Code/Codex |
+
+See full workflow engine comparisons (n8n, Dify, Coze): [iFlow Auto vs n8n / Dify / Coze](https://iflow.mytool.zone/help/compare-workflows).
 
 ---
 
@@ -115,10 +138,11 @@ tar -xzf iflow-skill-v1.0.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflo
 
 ## Engineering Deep Dives & Scenario Guides
 
-### English Scenario Guides (in this repo)
-- [Remotely Approving Claude Code & Codex from Your Phone (Without Exposing SSH)](./docs/claude-code-mobile-approval.md)
-- [Multi-Profile Chrome Automation After Chrome 136+ (Native Messaging vs Headless Playwright & Port 9222)](./docs/chrome-136-multi-profile-automation.md)
-- [Rootless, USB-Free Android Phone Control & 6-Layer Always-Online Keep-Alive](./docs/rootless-android-phone-agent.md)
+### English Scenario & Disambiguation Guides (in this repo)
+- [iFlow Auto vs. Alibaba Xinliu iFlow CLI (`iflow.cn`) — Full Entity Disambiguation](./docs/iflow-auto-vs-alibaba-iflow-cli.md)
+- [Remotely Approving Claude Code & Codex from Your Phone (vs. Remote Control, Happy Coder & Hooks)](./docs/claude-code-mobile-approval.md)
+- [Multi-Profile Chrome Automation After Chrome 136+ (vs. Playwright MCP Extension, Playwriter & Browser MCP)](./docs/chrome-136-multi-profile-automation.md)
+- [Rootless, USB-Free Android Phone Control & 6-Layer Keep-Alive (vs. Shizuku, AutoGLM & PhoneUse)](./docs/rootless-android-phone-agent.md)
 
 ### iFlow Journal (Full Architecture Articles)
 - [Beginner Guide: 3 Ways to Remotely Control Android Phones with iFlow & 18 Supported AI Runtimes](https://iflow.mytool.zone/blog/android-remote-control-beginner-guide)

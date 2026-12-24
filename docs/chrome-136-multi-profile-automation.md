@@ -1,6 +1,6 @@
 # Multi-Profile Chrome Automation After Chrome 136+ (Alternative to Headless Playwright & Port 9222)
 
-> **Entity note:** **iFlow Browser Agent** ([Chrome Web Store](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)) is the official Chrome Manifest V3 extension of **iFlow** ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)), bridged locally to the static Go binary `iflow-cli` — unrelated to `iflow.cn` or `@iflow-ai/iflow-cli`.
+> **Entity note:** **iFlow Browser Agent** ([Chrome Web Store](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)) is the official Chrome Manifest V3 extension of **iFlow Auto** *(formerly iFlow Automation)* ([iflow.mytool.zone](https://iflow.mytool.zone/) / [iflow.seekstarry.com](https://iflow.seekstarry.com/)), bridged locally to the static Go binary `iflow-cli` — unrelated to `iflow.cn`, `@iflow-ai/iflow-cli`, or `@iflow-mcp/auto-mobile`.
 
 ## Why Headless Playwright and `--remote-debugging-port=9222` Break on Real Logged-In Accounts
 
@@ -12,13 +12,14 @@ Headless Playwright remains ideal for CI tests and public scraping. However, for
 
 ## Architecture: Chrome Extension + Official Native Messaging + UUIDv5 Profile Isolation
 
-| Dimension | Headless Playwright | Custom CDP (`9222`) | **iFlow Browser Agent (MV3 + Native Messaging)** |
-|---|---|---|---|
-| Works on default real Chrome profile (Chrome 136+) | No | Blocked on default dir | **Yes (official Native Messaging)** |
-| Open local debugging port | Managed | Exposes TCP port | **Zero external ports (127.0.0.1 + random Token)** |
-| Multi-account isolation | Manual `userDataDir` | Easy to mix tabs | **Deterministic RFC 4122 UUIDv5 `browserInstanceId` per Profile** |
-| Page understanding | Full DOM / brittle CSS | Raw CDP | **Native Chrome Accessibility (`AXNode`) tree + modal focus** |
-| High-risk action safety | Prompt-only | Prompt-only | **Hard-gated in extension & local bridge code** |
+| Dimension | Headless Playwright / `--user-data-dir` | Playwright MCP Extension (`@playwright/mcp --extension`) | Playwriter / Browser MCP | **iFlow Browser Agent (MV3 + Native Messaging)** |
+|---|---|---|---|---|
+| Works on default real Chrome profile (Chrome 136+) | No (needs dedicated dir) | Yes (MV3 extension) | Yes (MV3 extension) | **Yes (MV3 + official Native Messaging)** |
+| Open local debugging port | Managed or exposed TCP | Token-gated bridge | Local companion daemon | **Zero external TCP ports (`127.0.0.1` + per-session token)** |
+| Multi-account isolation | Manual `userDataDir` + locks | Per-profile `PLAYWRIGHT_MCP_EXTENSION_TOKEN` | Opt-in per-tab / pairing code | **Deterministic RFC 4122 UUIDv5 `browserInstanceId` per Profile** |
+| Page understanding & replay | Full DOM / Playwright scripts | Accessibility snapshots | Tab DOM / MCP tools | **Native Chrome `AXNode` tree + modal focus + 0-token recorded script replay** |
+| High-risk action safety | Script-managed | User attach approval | Pairing / user approval | **Code-level `readonly`/`write`/`auto` gates + symlink upload sandbox + Ed25519 updates** |
+| Best suited for | CI tests & high-concurrency scraping | Staying strictly inside Playwright MCP | Lightweight single-profile agent control | **Multi-account authenticated business workflows + DAG orchestration + cross-device handoffs** |
 
 ### Key Engineering Mechanisms
 
@@ -34,9 +35,9 @@ Headless Playwright remains ideal for CI tests and public scraping. However, for
 ## Quick Setup
 
 1. Install **iFlow Browser Agent** in each Chrome Profile you want to isolate: [Chrome Web Store](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)
-2. Install iFlow Desktop App or `iflow-cli` + global skill:
+2. Install the global Agent Skill (auditable, no remote shell pipe) and iFlow Desktop App / `iflow-cli`:
    ```bash
-   curl -fsSL 'https://iflow.mytool.zone/hostagent/install-skill.sh' | sh
+   npx skills add gw123/iflow-skill --skill iflow
    iflow-cli browser instances
    ```
 
