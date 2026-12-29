@@ -17,7 +17,7 @@ rm -f /tmp/iflow-install.sh
 # 安装或升级本机全局 iflow Skill（脚本内置 SHA-256 校验；可对照 SHA256SUMS 独立核验）
 # 可选附加 --prefer-browser，幂等写入 ~/.gemini/GEMINI.md、~/.codex/AGENTS.md、~/.claude/CLAUDE.md 启用用户态浏览器优先策略
 curl -fsSL 'https://iflow.seekstarry.com/download/iflow-skill/SHA256SUMS' -o /tmp/iflow-skill.SHA256SUMS
-curl -fsSL 'https://iflow.seekstarry.com/download/iflow-skill/install-skill.sh' -o /tmp/install-skill.sh
+curl -fsSL 'https://iflow.seekstarry.com/hostagent/install-skill.sh' -o /tmp/install-skill.sh
 sh /tmp/install-skill.sh --prefer-browser
 rm -f /tmp/install-skill.sh /tmp/iflow-skill.SHA256SUMS
 
@@ -27,10 +27,14 @@ iflow-cli setup --hub-url 'https://iflow.seekstarry.com'
 # 无图形界面环境（只打印授权链接）
 IFLOW_SETUP_NO_OPEN=1 iflow-cli setup --hub-url 'https://iflow.seekstarry.com'
 
-# 状态检查、本地配置与团队管理
+# 状态检查、守护进程管理、脱敏故障上报、本地配置与团队管理
 iflow-cli version
 iflow-cli daemon status
 iflow-cli daemon logs -f
+iflow-cli daemon autostart status
+iflow-cli daemon keep-awake tasks
+iflow-cli daemon recover
+iflow-cli report --dry-run -m "描述遇到的问题"
 iflow-cli update
 iflow-cli config get
 iflow-cli config set team-id <team-id>
@@ -65,7 +69,9 @@ iflow-cli phone list --tag <标签> --tag-mode all --online
 iflow-cli phone status <device>
 iflow-cli phone observe <device> --compact          # 推荐默认：精简可见/可交互节点，节省上下文
 iflow-cli phone observe <device> --compact --ocr    # 仅在节点缺失或需识别图片内文字时加 --ocr
-iflow-cli phone ocr <device>
+iflow-cli phone observe <device> --compact --ocr --ocr-region 0,200,1080,1800 --ocr-max-width 720
+iflow-cli phone observe <device> --full-ui          # 禁用空容器裁剪，查看完整无障碍树
+iflow-cli phone ocr <device> --region 0,200,1080,1800 --max-width 720
 iflow-cli phone screenshot <device> --output ./phone-screen.jpg
 
 # 读取手机相机原图（最大 30 MiB，自动校验 SHA-256）
@@ -79,14 +85,19 @@ iflow-cli phone sms <device> --contains 验证码 --max-age 5m
 iflow-cli phone sms <device> --from 10690 --wait 60s
 ```
 
-### 端侧 QuickJS 脚本执行（`phone script`，支持单机与按标签并发批量）
+> **端侧视频完播遥测（Android Phone Agent 新版可选字段）**：在 `observe`（含 `--ocr`）与 `ocr` 已有截屏路径上零额外截屏透传可选字段：`frameHash`（中屏视频视口 64-bit `dHash`，屏蔽顶栏/侧栏/底栏 UI）与 `progressRatio`（底部细进度条比例 `0.03–0.98`，`observe` 顶层优先采用无障碍 `SeekBar`/`ProgressBar` 的 `range` 即 `rangeInfo`，无则回退像素进度条）。
+
+### 端侧 QuickJS 脚本执行（`phone script`，`mobile.script.v2` / `mobile.script.v1`，支持单机与按标签并发批量）
+
+> 新版 Android Phone Agent 同时上报 `mobile.script.v2` 与 `mobile.script.v1`（完全向下兼容）：`v2` 支持端侧 SHA-256 缓存（命中缓存零带宽启动）及经 WSS 主动推送终态/升级事件；CLI 均透明复用。
 
 ```sh
-iflow-cli phone script run <device> -f ./task.js --mode autonomous
-iflow-cli phone script run --tag <标签> --tag-mode all -f ./task.js --concurrency 5
+iflow-cli phone script run <device> -f ./task.js --mode autonomous --max-duration 30m --input '{"limit":10}'
+iflow-cli phone script run <device> -f ./task.js --mode lease_bound --follow-logs
+iflow-cli phone script run --tag <标签> --tag-mode all -f ./task.js --mode autonomous --concurrency 5
 iflow-cli phone script status <device>
 iflow-cli phone script status --tag <标签>
-iflow-cli phone script logs <device>
+iflow-cli phone script logs <device> -f
 iflow-cli phone script stop <device>
 iflow-cli phone script stop --tag <标签>
 ```
@@ -164,12 +175,20 @@ iflow-cli browser call browser.tabs.release --instance <id> --params '{"tabId":1
 iflow-cli browser call browser.navigate --instance <id> --params '{"url":"https://creator.xiaohongshu.com"}'
 iflow-cli browser call browser.observe --instance <id> --params '{}'
 iflow-cli browser call browser.click --instance <id> --params '{"selector":"..."}'
+iflow-cli browser call browser.hover --instance <id> --params '{"selector":"..."}'
+iflow-cli browser call browser.drag --instance <id> --params '{"ref":"e1","deltaX":240}'
 iflow-cli browser call browser.fill --instance <id> --params '{"selector":"...","text":"..."}'
 iflow-cli browser call browser.select --instance <id> --params '{"selector":"...","text":"..."}'
 iflow-cli browser call browser.press --instance <id> --params '{"key":"Enter"}'
+iflow-cli browser call browser.dismiss --instance <id> --params '{}'
 iflow-cli browser call browser.scroll --instance <id> --params '{"deltaY":600}'
 iflow-cli browser call browser.upload --instance <id> --params '{"selector":"input[type=file]","paths":["/abs/path/image.png"]}'
 iflow-cli browser call browser.wait --instance <id> --params '{"ms":1500}'
+
+# 内容提取、GET 拉取与 JS 求值
+iflow-cli browser call browser.text --instance <id> --params '{"offset":0,"limit":20000}'
+iflow-cli browser call browser.extractTable --instance <id> --params '{"tableIndex":0}'
+iflow-cli browser call browser.fetch --instance <id> --params '{"url":"https://example.com/api/data","method":"GET"}'
 # 默认 mode="body" 须包含 return；若使用单表达式模式，需显式传 {"script":"document.title","mode":"expression"}
 iflow-cli browser call browser.evaluate --instance <id> --params '{"script":"return document.title"}'
 
@@ -190,11 +209,13 @@ iflow-cli browser sources install-builtin
 iflow-cli browser sources resume-delivery <source-id>
 ```
 
-### 扩展安装与 MCP 模式
+### 扩展安装、更新与 MCP 模式
 
 ```sh
 iflow-cli browser install                                    # 注册 Native Host + Chrome 商店自动触发
 iflow-cli browser quick-install --hub-url 'https://iflow.seekstarry.com' # 离线下载解压扩展（无需访问 Google 商店）
+iflow-cli browser update check                               # 检查离线解压扩展更新
+iflow-cli browser update policy notify                       # 设置更新策略（off / notify / auto）
 iflow-cli browser mcp                                        # 以 stdio MCP Server 暴露全部浏览器工具
 ```
 
@@ -211,15 +232,33 @@ iflow-cli browser mcp                                        # 以 stdio MCP Ser
 }
 ```
 
+`iflow-browser` MCP 暴露的主要工具：`browser_instances`、`browser_status`、`browser_tabs`、`browser_create_tab`、`browser_claim_tab`、`browser_release_tab`、`browser_navigate`、`browser_observe`、`browser_click`、`browser_hover`、`browser_drag`、`browser_fill`、`browser_select`、`browser_press`、`browser_scroll`、`browser_upload`、`browser_wait`、`browser_screenshot`、`browser_evaluate`、`browser_term_send` / `browser_term_read` / `browser_term_wait`、`browser_capture_*`、`browser_call`、`browser_audit`、`browser_act`、`browser_finish`。
+
 ---
 
-## 4. 远程电脑与专家 Agent 调度（`iflow-cli agent` / `remote-control` / `ai`）
+## 4. 远程电脑、专家 Agent 与本机 Runtime（`iflow-cli agent` / `remote-control` / `runtime` / `ai`）
 
 ```sh
-# 查看同团队在线电脑与运行时能力
+# 查看同团队在线电脑、运行时能力、槽位与告警
 iflow-cli agent runtimes
+iflow-cli agent runtimes-refresh --force
 iflow-cli agent list
 iflow-cli agent show <agent-id>
+iflow-cli agent stats <agent-id>
+iflow-cli agent slots
+iflow-cli agent alerts --status open
+iflow-cli agent alert-ack <alert-id>
+iflow-cli agent alert-resolve <alert-id>
+iflow-cli agent host-projects <host-id>
+
+# 创建、AI 起草、探活与记忆维护
+iflow-cli agent draft --goal "每周生成竞品变化摘要"
+iflow-cli agent create --file ./agent.json
+iflow-cli agent probe <agent-id> --runtime <runtime-id>
+iflow-cli agent self-check --dry-run
+iflow-cli agent memory <agent-id> --file ./entries.json --expected-revision 1
+iflow-cli agent archive <agent-id>
+iflow-cli agent restore <agent-id>
 
 # 派发任务到最佳在线电脑（可先 --dry-run 查看调度决策；长描述可用 --brief-file <path>）
 iflow-cli agent dispatch <agent-id> --brief "..." --dry-run
@@ -227,23 +266,42 @@ iflow-cli agent dispatch <agent-id> --brief "..."
 iflow-cli agent status [dispatch-id]
 iflow-cli agent explain [dispatch-id]
 iflow-cli agent stop <dispatch-id>
+iflow-cli agent release <dispatch-id>              # 强制释放卡住或不确定态的派发并回收槽位
 
-# 查看、分组打标或重命名可远控设备（macOS / Windows / Android）
+# 查看、分组打标、重命名与共享授权可远控设备（macOS / Windows / Android）
 iflow-cli remote-control list
 iflow-cli remote-control list --tag <标签> --online
 iflow-cli remote-control tag-groups --online
 iflow-cli remote-control batch-tags --host <id1> --host <id2> --add <标签> --remove <旧标签>
 iflow-cli remote-control tags <host> <tag1> <tag2>
 iflow-cli remote-control rename <host> "新设备名称"
+iflow-cli remote-control sharing <host> team
+iflow-cli remote-control team-control <host> consent
+iflow-cli remote-control device-grant <host> user@example.com consent read
+iflow-cli remote-control browser-grant <host> user@example.com operate
+iflow-cli remote-control team-default
+iflow-cli remote-control my-device
 
-# 本机发现与直跑 Coding Runtime（claude / codex / antigravity-gemini / antigravity-claude / opencode / workbuddy）
+# 本机 Coding Runtime 发现、连通性体检、WorkBuddy 桌面端排障与直跑
+# ai run 支持 provider：claude / codex / gemini / antigravity-gemini / antigravity-claude /
+#   opencode / workbuddy / codebuddy / cursor / qwen / traecli / kimi / hermes / openclaw / grok / pi / dsh / acp
 iflow-cli runtime list
+iflow-cli runtime status
+iflow-cli runtime agent-connection status
+iflow-cli runtime agent-connection check --provider codex
+iflow-cli runtime agent-connection test --provider codex
+iflow-cli runtime workbuddy-desktop status
+iflow-cli runtime workbuddy-desktop open
+iflow-cli runtime workbuddy-desktop test
+iflow-cli runtime workbuddy-desktop release-hold --confirm  # 仅人工核实原任务未在运行后使用，绝不重放
+iflow-cli runtime credential push codex --dry-run
+iflow-cli runtime login workbuddy --api-key-stdin
 iflow-cli ai run --provider claude --prompt "修复失败测试" --cwd .
 ```
 
 ---
 
-## 5. 工作流、模板、微函数、项目与小队任务
+## 5. 工作流、模板、微函数、项目、小队任务与团队技能库
 
 ### 工作流与执行
 
@@ -253,32 +311,43 @@ iflow-cli node-type get <type>
 
 iflow-cli workflow list
 iflow-cli workflow get <workflow-id>
+iflow-cli workflow nodes <workflow-id>
 iflow-cli workflow validate -f workflow.json
 iflow-cli workflow create -f workflow.json
+iflow-cli workflow activate <workflow-id>
+iflow-cli workflow deactivate <workflow-id>
 iflow-cli workflow authorize <workflow-id>          # 缺手机/电脑权限或凭据时：自动弹浏览器授权页并回绑工作流
 iflow-cli workflow authorize --installation-id <id> # 按能力市场安装记录一键发起授权与绑定
 iflow-cli workflow run <workflow-id> --wait=false
 iflow-cli workflow run <workflow-id> --wait --timeout 10m --include-log=true
+iflow-cli workflow history <workflow-id> --days 7
+iflow-cli workflow active-executions <workflow-id>
 
 # 凭据只读检查与连通性探测（支持 hostagent 凭据直接校验设备在线、API Key 有效性与 ACL）
 iflow-cli credential list
+iflow-cli credential catalog
 iflow-cli credential test <credential-id>
 
 iflow-cli execution get <exec-id>
 iflow-cli execution detail <exec-id>
 iflow-cli execution io <exec-id>
+iflow-cli execution node-io <exec-id> <node-id>
+iflow-cli execution graph <exec-id>
 iflow-cli execution logs <exec-id>
 iflow-cli execution wait <exec-id> --timeout 10m
+iflow-cli execution rerun <exec-id> --from-node <node-id>
+iflow-cli execution cancel <exec-id>
 ```
 
 ### 模板市场与微函数
 
-> `template install` 交互边界：无必填变量的模板可配合 `-f draft.json` 非交互安装；含必填变量或凭据绑定的模板需在交互终端执行（可先用 `template get` / `template preflight -f draft.json` 校验）。
+> `template install` 交互边界：无必填变量的模板可配合 `-f draft.json` 非交互安装；含必填变量或凭据绑定的模板需在交互终端执行（可先用 `template get` / `template preflight -f draft.json` / `template dry-run` 校验）。
 
 ```sh
 iflow-cli template list
 iflow-cli template get <template-id>
 iflow-cli template preflight <template-id> -f draft.json
+iflow-cli template dry-run <template-id> -f draft.json
 iflow-cli template install <template-id> -f draft.json
 iflow-cli template install <template-id>            # 含必填变量/凭据时需交互终端
 
@@ -287,19 +356,26 @@ iflow-cli micro-fn get <id>
 iflow-cli micro-fn run <id-or-package.json> --export run --args '{"name":"demo"}'
 iflow-cli micro-fn test <id>
 iflow-cli micro-fn publish <id>
+iflow-cli micro-fn export <id> -o package.json
+iflow-cli micro-fn import package.json --id <new-id>
 ```
 
-### 项目、知识库、版本化成果、工作流与统一小队任务
+### 项目、知识库、版本化成果、工作流、统一小队任务与团队技能库
 
-> 项目任务已与 Multica 小队任务（`SquadTask`）统一。在已关联项目的 `SquadTask` 会话中，以下 `project get/kb/artifact/workflow` 命令会自动通过 `IFLOW_TASK_TOKEN` 路由到严格限定在本项目的任务作用域端点，无需额外管理凭据。
+> 项目任务已与 Multica 小队任务（`SquadTask`）统一。在已关联项目的 `SquadTask` 会话中，以下 `project get/kb/artifact/workflow` 命令会自动通过 `IFLOW_TASK_TOKEN` 路由到严格限定在本项目的任务作用域端点，无需额外管理凭据。项目定时自动化批次产物归档在独立配额的 `automations/<slug>/<日期>/<时刻>_<ID>/`（含 `input.json`、`summary.md` 与可清理的 `temp/`）。
 
 ```sh
-# 项目档案与运行态总览
+# 项目档案、README、资源依赖与运行态总览
 iflow-cli project list
 iflow-cli project get <project-id>
 iflow-cli project apply -f project.json
+iflow-cli project update <project-id> -f patch.json
 iflow-cli project dashboard <project-id>
 iflow-cli project queue <project-id>
+iflow-cli project resources <project-id>
+iflow-cli project readme get <project-id>
+iflow-cli project readme put <project-id> -f README.md
+iflow-cli project drives list <project-id>
 
 # 项目知识库（S3 KB 文件树读写）
 iflow-cli project kb list <project-id>
@@ -344,8 +420,19 @@ iflow-cli task subtask create <parent-task-id> --title "..." --assignee agent:<a
 iflow-cli task stop <task-id>
 iflow-cli task activities <task-id> --limit 20
 
+# 团队技能库管理、挂载与跨机扫描导入
 iflow-cli skill list
 iflow-cli skill get <skill-id> --raw
+iflow-cli skill create --file ./skill.json
+iflow-cli skill update <skill-id> --file ./skill.json --expected-version 1
+iflow-cli skill import ./my-skill
+iflow-cli skill import-url --file ./import-url.json
+iflow-cli skill attach <skill-id> <agent-id>
+iflow-cli skill detach <skill-id> <agent-id>
+iflow-cli skill local-hosts
+iflow-cli skill runtime-list --host <host-id> --provider codex
+iflow-cli skill runtime-preview --host <host-id> --provider codex --key <key>
+iflow-cli skill runtime-import --host <host-id> --file ./runtime-import.json
 ```
 
 ### 团队/个人云盘大文件直传（`iflow-cli drive`）
@@ -362,6 +449,7 @@ iflow-cli drive mount status
 iflow-cli drive connections
 iflow-cli drive connection test <connection-id>
 iflow-cli drive folder usage <folder-id>
+iflow-cli drive providers
 ```
 
 ---

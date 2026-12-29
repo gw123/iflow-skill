@@ -83,7 +83,7 @@ npx skills add gw123/iflow-skill --skill iflow
 Clone a pinned release tag and copy **only** `skills/iflow/` into your agent's skills directory (so `SKILL.md` sits directly at `~/.claude/skills/iflow/SKILL.md`):
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/gw123/iflow-skill.git /tmp/iflow-skill \
+git clone --branch v1.2.0 --depth 1 https://github.com/gw123/iflow-skill.git /tmp/iflow-skill \
   && mkdir -p ~/.claude/skills \
   && cp -r /tmp/iflow-skill/skills/iflow ~/.claude/skills/iflow \
   && rm -rf /tmp/iflow-skill
@@ -93,14 +93,14 @@ git clone --branch v1.0.0 --depth 1 https://github.com/gw123/iflow-skill.git /tm
 
 ### Option 3: Checksum-Verified Release Archive (`SHA256SUMS`)
 
-Download the pinned release archive and `SHA256SUMS` from [GitHub Releases (`v1.0.0`)](https://github.com/gw123/iflow-skill/releases/tag/v1.0.0) and verify before extracting:
+Download the pinned release archive and `SHA256SUMS` from [GitHub Releases (`v1.2.0`)](https://github.com/gw123/iflow-skill/releases/tag/v1.2.0) and verify before extracting:
 
 ```bash
-curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/iflow-skill-v1.0.0.tar.gz
-curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.0.0/SHA256SUMS
-grep 'iflow-skill-v1.0.0.tar.gz' SHA256SUMS | shasum -a 256 -c -
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.2.0/iflow-skill-v1.2.0.tar.gz
+curl -fsSLO https://github.com/gw123/iflow-skill/releases/download/v1.2.0/SHA256SUMS
+grep 'iflow-skill-v1.2.0.tar.gz' SHA256SUMS | shasum -a 256 -c -
 mkdir -p ~/.claude/skills/iflow
-tar -xzf iflow-skill-v1.0.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflow
+tar -xzf iflow-skill-v1.2.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflow
 ```
 
 ---
