@@ -171,8 +171,10 @@ iflow-cli browser call browser.tabs.create --instance <id> --params '{"url":"htt
 iflow-cli browser call browser.tabs.claim --instance <id> --params '{"tabId":123}'
 iflow-cli browser call browser.tabs.release --instance <id> --params '{"tabId":123}'
 
-# 导航、观察与交互
+# 导航、观察与交互（复用用户已打开并登录的标签页时，先用 browser.tabs.list 获取 tabId 并透传 {"tabId":123}）
 iflow-cli browser call browser.navigate --instance <id> --params '{"url":"https://creator.xiaohongshu.com"}'
+iflow-cli browser call browser.text --instance <id> --params '{"tabId":123}'
+iflow-cli browser call browser.observe --instance <id> --params '{"tabId":123}'
 iflow-cli browser call browser.observe --instance <id> --params '{}'
 iflow-cli browser call browser.click --instance <id> --params '{"selector":"..."}'
 iflow-cli browser call browser.hover --instance <id> --params '{"selector":"..."}'

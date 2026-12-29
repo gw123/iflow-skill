@@ -119,11 +119,12 @@ iflow-cli workflow list           # 查看当前团队的工作流
   ```sh
   iflow-cli browser launch --instance <browser-instance-id> --profile "Profile 3"
   ```
-- 通过 `browser call` 直接驱动页面（支持标签页管理、导航、观察 DOM、点击、悬停、拖拽、填表、下拉、按键、关弹窗、滚动、上传文件、等待、正文/表格提取、`GET` 拉取、截图、JS 求值、网页终端与抓包）：
+- 通过 `browser call` 直接驱动页面（支持标签页管理、复用已打开的登录态标签页 `tabId`、导航、观察 DOM、点击、悬停、拖拽、填表、下拉、按键、关弹窗、滚动、上传文件、等待、正文/表格提取、`GET` 拉取、截图、JS 求值、网页终端与抓包）：
   ```sh
   iflow-cli browser call browser.tabs.list --instance <id>
+  iflow-cli browser call browser.text --instance <id> --params '{"tabId":123}'
   iflow-cli browser call browser.navigate --instance <id> --params '{"url":"https://weibo.com"}'
-  iflow-cli browser call browser.observe --instance <id> --params '{}'
+  iflow-cli browser call browser.observe --instance <id> --params '{"tabId":123}'
   iflow-cli browser call browser.screenshot --instance <id> --save ./page.png
   ```
 - 持久浏览器事件源与扩展更新：`iflow-cli browser sources list|get|create|start|stop|status|install-builtin|resume-delivery`、`iflow-cli browser update [check|policy <off|notify|auto>]`
