@@ -11,11 +11,12 @@ Install this skill once so **Claude Code**, **OpenAI Codex**, **Google Antigravi
 - **Website (Global):** <https://iflow.mytool.zone/>
 - **Website (China Mainland):** <https://iflow.seekstarry.com/>
 - **Product Overview:** <https://iflow.mytool.zone/help/product-overview>
+- **Chrome 136+ Authenticated Automation Benchmark:** <https://iflow.mytool.zone/help/chrome-136-automation-benchmark>
 - **iFlow vs n8n / Dify / Coze Comparison:** <https://iflow.mytool.zone/help/compare-workflows>
 - **Remote Approve Claude Code / Codex from Phone:** <https://iflow.mytool.zone/help/remote-coding-agent>
 - **Multi-Profile Chrome Automation vs Playwright / CDP:** <https://iflow.mytool.zone/help/chrome-multi-profile-automation>
-- **47 Built-in Workflow Nodes:** <https://iflow.mytool.zone/help/nodes>
-- **Clients & Downloads (Desktop / Android / CLI / Extension):** <https://iflow.mytool.zone/hostagent/cli>
+- **48 Built-in Workflow Nodes (ZH):** <https://iflow.seekstarry.com/help/nodes>
+- **Clients & Downloads (Desktop / Android / CLI / Extension):** <https://iflow.seekstarry.com/hostagent/cli>
 - **Chrome Extension (iFlow Browser Agent):** [Chrome Web Store](https://chromewebstore.google.com/detail/iflow-browser-agent/gliidgofhgilnenhnkoobepehmpefhbg)
 - **LLM-Readable Docs:** [`llms.txt`](https://iflow.mytool.zone/llms.txt) · [`llms-full.txt`](https://iflow.mytool.zone/llms-full.txt)
 
@@ -27,10 +28,10 @@ Most cloud workflow tools cannot touch your real local devices, while chat-only 
 
 | Capability | What your AI Agent can do via `iflow-cli` | Docs |
 |---|---|---|
-| **Multi-Computer Cluster & AI Squads** | Dispatch tasks to Claude Code, Codex, WorkBuddy, or Shell across multiple authorized machines (local idle machine first, cloud fallback) with mobile step-stream approvals and on-demand remote control. | [Remote Coding Agent](https://iflow.mytool.zone/help/remote-coding-agent) · [Squads](https://iflow.mytool.zone/help/assistant) |
+| **Multi-Computer Cluster & AI Squads** | Dispatch tasks to Claude Code, Codex, WorkBuddy, or Shell across multiple authorized machines (local idle machine first, cloud fallback) with mobile step-stream approvals and on-demand remote control. | [Remote Coding Agent](https://iflow.mytool.zone/help/remote-coding-agent) · [Squads (ZH)](https://iflow.seekstarry.com/help/assistant) |
 | **Isolated Multi-Profile Chrome Automation** | Automate real logged-in Chrome sessions via Chrome extension + Native Messaging (bypasses Chrome 136+ default-profile CDP restrictions) with strict per-profile `browserInstanceId` isolation and code-level password/payment gates. | [Multi-Profile Chrome vs Playwright](https://iflow.mytool.zone/help/chrome-multi-profile-automation) |
-| **Android Phone Automation & Remote Control** | Inspect UI trees + OCR, tap/type in apps, pull original camera photos, read SMS verification codes securely, and run multiple Android devices in parallel. | [Clients & Android](https://iflow.mytool.zone/hostagent/cli) |
-| **Deterministic DAG Workflows & Micro-Apps** | Build static acyclic DAG pipelines across 47 built-in nodes with checkpoint snapshots, exponential backoff retries, single-node reruns, and publish them as zero-canvas form micro-apps. | [iFlow vs n8n / Dify](https://iflow.mytool.zone/help/compare-workflows) · [Micro-Apps](https://iflow.mytool.zone/help/workflow-apps) |
+| **Android Phone Automation & Remote Control** | Inspect UI trees + OCR, tap/type in apps, pull original camera photos, read SMS verification codes securely, and run multiple Android devices in parallel. | [Rootless Android Guide](https://iflow.mytool.zone/blog/control-android-phones-with-ai-agents-guide) · [Downloads](https://iflow.seekstarry.com/hostagent/cli) |
+| **Deterministic DAG Workflows & Micro-Apps** | Build static acyclic DAG pipelines across 48 built-in nodes with checkpoint snapshots, exponential backoff retries, single-node reruns, and publish them as zero-canvas form micro-apps. | [iFlow vs n8n / Dify](https://iflow.mytool.zone/help/compare-workflows) · [Acyclic DAGs](https://iflow.mytool.zone/blog/acyclic-dag-workflows-and-micro-apps) |
 
 ### How iFlow Auto Compares to Specific Tools
 
@@ -108,7 +109,7 @@ tar -xzf iflow-skill-v1.2.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflo
 ## Install `iflow-cli` or Desktop / Android Clients
 
 - **Desktop App (Recommended — bundles and manages `iflow-cli` with no shell installer):**
-  Download installers for macOS (Apple Silicon / Intel), Windows x64, Ubuntu, Android APK, and the Chrome Extension from the [iFlow Auto Download Center](https://iflow.mytool.zone/hostagent/cli).
+  Download installers for macOS (Apple Silicon / Intel), Windows x64, Ubuntu, Android APK, and the Chrome Extension from the [iFlow Auto Download Center](https://iflow.seekstarry.com/hostagent/cli).
 - **CLI Binary (macOS / Linux — reviewable installer with optional pinned `--version` and `--sha256`):**
   Download and inspect the installer before running, or verify the binary directly against `/download/iflow-cli/SHA256SUMS`:
   ```bash
@@ -144,21 +145,31 @@ tar -xzf iflow-skill-v1.2.0.tar.gz --strip-components=1 -C ~/.claude/skills/iflo
 - [Multi-Profile Chrome Automation After Chrome 136+ (vs. Playwright MCP Extension, Playwriter & Browser MCP)](./docs/chrome-136-multi-profile-automation.md)
 - [Rootless, USB-Free Android Phone Control & 6-Layer Keep-Alive (vs. Shizuku, AutoGLM & PhoneUse)](./docs/rootless-android-phone-agent.md)
 
-### iFlow Journal (Full Architecture Articles)
-- [Beginner Guide: 3 Ways to Remotely Control Android Phones with iFlow & 18 Supported AI Runtimes](https://iflow.mytool.zone/blog/android-remote-control-beginner-guide)
-- [Why I Keep Building iFlow as Foundation Models Get Stronger](https://iflow.mytool.zone/blog/why-i-keep-building-iflow) — Turning isolated computers, phones, browsers, and coding agents into one resilient device fabric with quota-aware fallback.
-- [Rootless Android Phone Control & 6-Layer Always-Online Keep-Alive](https://iflow.mytool.zone/blog/android-phone-control-and-keep-alive) — How Phone Agent combines Accessibility + OCR + vision, protects against human/AI input collision, and survives Android Doze & OEM background kills.
-- [From Windows & macOS to Raspberry Pi & OpenWrt Routers](https://iflow.mytool.zone/blog/pc-and-edge-host-control) — Static `CGO_ENABLED=0` Go daemon, process-tree cleanup, macOS TCC probe isolation, reference-counted keep-awake, atomic rollback upgrades, and on-demand WebRTC remote intervention.
-- [Multi-Profile Chrome Control via Extension + Native Messaging](https://iflow.mytool.zone/blog/chrome-extension-multi-profile-control) — 6 real logged-in Chrome workflows, zero-port Native Messaging bridge, UUIDv5 per-profile isolation, native AX tree + deterministic script recording, and code-level security guardrails.
+### iFlow Journal (Full English Architecture Articles)
+- [Bypassing Chrome 136+ Remote Debugging Limits: Multi-Profile Browser Automation via Native Messaging](https://iflow.mytool.zone/blog/chrome-136-multi-profile-native-messaging) — Zero-port Native Messaging bridge, UUIDv5 per-profile isolation, native AX tree + deterministic script recording, and code-level security guardrails.
+- [Chrome 136+ Multi-Profile & Mobile Agent Approvals: Playwright MCP, Playwriter, Happy Coder, Shizuku vs. iFlow Auto](https://iflow.mytool.zone/blog/chrome-136-mobile-approvals-benchmark-comparison) — Engineering matrix comparing real-world tradeoffs across browser, mobile approval, and Android control stacks.
+- [Rootless Android Control Without USB or ADB: 3-Layer Screen Perception and 6-Layer Doze Keep-Alive](https://iflow.mytool.zone/blog/rootless-android-control-6-layer-keep-alive) — Accessibility + on-device OCR + vision, exclusive touch leases, and surviving Android Doze & OEM background kills.
+- [62 Iterations of Douyin Lite & 16 of Kuaishou Lite Forced Us to Embed QuickJS-NG Directly on Android](https://iflow.mytool.zone/blog/android-quickjs-local-scripts-douyin-kuaishou-pitfalls) — Zero-token deterministic local scripts with bounded AI visual recovery.
+- [Beginner's Guide: 3 Ways to Control Android Phones Remotely with AI Agents](https://iflow.mytool.zone/blog/control-android-phones-with-ai-agents-guide) — Reusing existing Claude Code / Codex / Cursor sessions across authorized Android phones.
+- [Stop Babysitting Claude Code at Your Desk: Mobile Approvals, Isolated Multi-Profile Chrome, and Acyclic DAGs](https://iflow.mytool.zone/blog/mobile-approvals-for-claude-code-and-codex)
+- [One Static Go Binary Across macOS, Windows, Raspberry Pi, and OpenWrt](https://iflow.mytool.zone/blog/static-go-hostagent-nat-traversal-edge-devices) — Static `CGO_ENABLED=0` daemon, process-tree cleanup, macOS TCC probe isolation, reference-counted keep-awake, atomic rollback upgrades, and on-demand WebRTC takeover.
+- [Why We Banned Graph Cycles in AI Workflows: Static Acyclic DAGs, Per-Node Checkpoints, and Zero-Canvas Micro-Apps](https://iflow.mytool.zone/blog/acyclic-dag-workflows-and-micro-apps)
+- [As Foundation Models Get Stronger, Why I Still Build Cross-Device Infrastructure for AI Agents](https://iflow.mytool.zone/blog/why-build-cross-device-ai-agent-infrastructure)
+- [iFlow Auto vs. Alibaba's iFlow CLI (iflow.cn): Clearing Up the Name Collision](https://iflow.mytool.zone/blog/iflow-auto-vs-alibaba-iflow-cli-name-collision)
+- [0 Pages Indexed on Google & Colliding with Alibaba's iFlow: 7-Day Dual-Domain SEO & GEO Rebuild](https://iflow.mytool.zone/blog/dual-domain-seo-geo-7-day-rebuild)
+- [We Thought Google Indexed 0 Pages—Then GSC Revealed 83% Duplicate Chinese HTML in Our English Sitemap](https://iflow.mytool.zone/blog/gsc-dual-domain-83pct-chinese-duplicates-postmortem)
+- [Day 7 of Building GEO from Zero: 562 Bot Hits, First Organic Signup, and Two Stubborn Zeros](https://iflow.mytool.zone/blog/geo-public-experiment-day7)
 
 ---
 
 ## Links & Resources
 
-- [iFlow Homepage](https://iflow.mytool.zone/)
-- [Product Journal / Blog](https://iflow.mytool.zone/blog)
-- [Help Center](https://iflow.mytool.zone/help)
-- [Built-in Workflow Nodes Reference](https://iflow.mytool.zone/help/nodes)
-- [Browser Agent Privacy Policy](https://iflow.mytool.zone/browser-extension-privacy.html)
+- [iFlow Auto Homepage](https://iflow.mytool.zone/)
+- [About iFlow Auto](https://iflow.mytool.zone/about)
+- [Engineering Blog / Journal](https://iflow.mytool.zone/blog)
+- [Product Overview & Guides](https://iflow.mytool.zone/help/product-overview)
+- [Built-in Workflow Nodes Reference (ZH)](https://iflow.seekstarry.com/help/nodes)
+- [Privacy Policy](https://iflow.mytool.zone/privacy.html) · [Terms of Service](https://iflow.mytool.zone/terms.html)
+- [Browser Agent Privacy Policy (ZH)](https://iflow.seekstarry.com/browser-extension-privacy.html)
 - [LLM-Readable Site Index (`llms.txt`)](https://iflow.mytool.zone/llms.txt)
 - [Full Fact Sheet & Node Catalog (`llms-full.txt`)](https://iflow.mytool.zone/llms-full.txt)

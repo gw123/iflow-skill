@@ -60,7 +60,8 @@ iflow-cli phone observe <deviceId> --ocr
 
 ## Full References
 
-- [Beginner Guide: 3 Ways to Remotely Control Android Phones with iFlow](https://iflow.mytool.zone/blog/android-remote-control-beginner-guide)
-- [Engineering Deep Dive: Rootless Android Control & 6-Layer Keep-Alive](https://iflow.mytool.zone/blog/android-phone-control-and-keep-alive)
-- [Download Desktop App, Android APK & CLI](https://iflow.mytool.zone/hostagent/cli)
+- [Beginner's Guide: 3 Ways to Control Android Phones Remotely with AI Agents](https://iflow.mytool.zone/blog/control-android-phones-with-ai-agents-guide)
+- [Engineering Deep Dive: Rootless Android Control & 6-Layer Keep-Alive](https://iflow.mytool.zone/blog/rootless-android-control-6-layer-keep-alive)
+- [62 Iterations of Douyin Lite & 16 of Kuaishou Lite: Embedding QuickJS-NG on Android](https://iflow.mytool.zone/blog/android-quickjs-local-scripts-douyin-kuaishou-pitfalls)
+- [Download Desktop App, Android APK & CLI](https://iflow.seekstarry.com/hostagent/cli)
 - [Repository Root (`gw123/iflow-skill`)](../README.md)

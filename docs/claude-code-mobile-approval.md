@@ -31,7 +31,7 @@ Common workarounds each have clear trade-offs:
 
 ```bash
 # 1. Install the Desktop App (recommended on macOS/Windows/Ubuntu, bundles iflow-cli):
-#    Download: https://iflow.mytool.zone/hostagent/cli
+#    Download: https://iflow.seekstarry.com/hostagent/cli
 #
 # 2. Install the global Agent Skill for Claude Code / Codex / Cursor / Antigravity (auditable, no shell pipe):
 npx skills add gw123/iflow-skill --skill iflow
@@ -43,5 +43,6 @@ iflow-cli agent runtimes
 ## Full References
 
 - [Remote Coding Agent Approval & Comparison Guide](https://iflow.mytool.zone/help/remote-coding-agent)
-- [Engineering Deep Dive: Windows, macOS, Linux, Raspberry Pi & OpenWrt Host Control](https://iflow.mytool.zone/blog/pc-and-edge-host-control)
+- [Engineering Deep Dive: One Static Go Binary Across macOS, Windows, Raspberry Pi & OpenWrt](https://iflow.mytool.zone/blog/static-go-hostagent-nat-traversal-edge-devices)
+- [Mobile Approvals for Claude Code & Codex](https://iflow.mytool.zone/blog/mobile-approvals-for-claude-code-and-codex)
 - [Repository Root (`gw123/iflow-skill`)](../README.md)

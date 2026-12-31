@@ -44,5 +44,6 @@ Headless Playwright remains ideal for CI tests and public scraping. However, for
 ## Full References
 
 - [Multi-Profile Chrome vs Playwright / CDP Comparison](https://iflow.mytool.zone/help/chrome-multi-profile-automation)
-- [Engineering Deep Dive: 6 Real Logged-In Chrome Workflows & Security Architecture](https://iflow.mytool.zone/blog/chrome-extension-multi-profile-control)
+- [Engineering Deep Dive: Bypassing Chrome 136+ Remote Debugging Limits via Native Messaging](https://iflow.mytool.zone/blog/chrome-136-multi-profile-native-messaging)
+- [Chrome 136+ Authenticated Automation Benchmark](https://iflow.mytool.zone/help/chrome-136-automation-benchmark)
 - [Repository Root (`gw123/iflow-skill`)](../README.md)
